@@ -1,0 +1,50 @@
+import 'react-loading-skeleton/dist/skeleton.css'
+
+import Skeleton from 'react-loading-skeleton'
+
+import { useInsight } from '@/hooks/useInsight'
+
+import { Content } from '../Insights/Content'
+import { Error } from '../Insights/Error'
+
+interface AIInsightCardProps {
+  simulationId: string
+}
+
+export function AIInsightsCard({ simulationId }: AIInsightCardProps) {
+  const { insight, isLoading, error, fetchInsight } = useInsight(simulationId)
+
+  return (
+    <div className="bg-card border-border order-2 rounded-lg border p-6 shadow-[0_10px_24px_rgba(15,23,42,0.08)] lg:order-1 lg:col-span-2">
+      <div className="mb-3 flex items-center gap-1.5">
+        <span>✨</span>
+        <span className="text-primary text-xs font-semibold tracking-widest uppercase">
+          Insight Financeiro Personalizado
+        </span>
+      </div>
+
+      {isLoading && (
+        <div className="flex">
+          <Skeleton
+            count={10.5}
+            baseColor="var(--color-skeleton-base)"
+            highlightColor="var(--color-skeleton-highlight)"
+            className="mb-3 flex rounded-lg"
+            containerClassName="flex-1"
+            inline
+          />
+        </div>
+      )}
+      {!isLoading && error && (
+        <Error
+          simulationId={simulationId}
+          message={error}
+          onRetry={() => {
+            fetchInsight(simulationId)
+          }}
+        />
+      )}
+      {!isLoading && insight && !error && <Content insight={insight} />}
+    </div>
+  )
+}

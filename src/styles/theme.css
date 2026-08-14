@@ -1,0 +1,49 @@
+@layer base {
+  :root,
+  [data-theme='light'] {
+    --background: #f5f7fb;
+    --foreground: #14213d;
+    --primary: #0f766e;
+    --primary-foreground: #ffffff;
+    --card: #ffffff;
+    --border: rgba(20, 33, 61, 0.12);
+    --muted-primary: rgba(15, 118, 110, 0.14);
+    --muted-foreground: #5f6f89;
+    --secondary-button: #e8eef7;
+    --input: #ffffff;
+    --skeleton-base-color: #d8e1ec;
+    --skeleton-highlight-color: #edf2f7;
+  }
+
+  [data-theme='dark'] {
+    --background: #101820;
+    --foreground: #fcfcfe;
+    --primary: #2dd4bf;
+    --primary-foreground: #06201d;
+    --card: #16212b;
+    --border: rgba(248, 250, 252, 0.16);
+    --muted-primary: rgba(45, 212, 191, 0.14);
+    --muted-foreground: #9fb0c6;
+    --secondary-button: #22303d;
+    --input: #1b2833;
+    --skeleton-base-color: #263441;
+    --skeleton-highlight-color: #334656;
+  }
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-muted-primary: var(--muted-primary);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-secondary-button: var(--secondary-button);
+  --color-input: var(--input);
+  --color-red-500: #ef4444;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --color-skeleton-base: var(--skeleton-base-color);
+  --color-skeleton-highlight: var(--skeleton-highlight-color);
+}
