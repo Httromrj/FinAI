@@ -1,8 +1,45 @@
-import { CheckCircle2, ListChecks, Sparkles } from 'lucide-react'
+import { CheckCircle2, ListChecks, Play, Sparkles } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 
 export function SimulationHero() {
+  const navigate = useNavigate()
+
   return (
     <aside className="flex flex-col justify-center">
+      {/* Video Presentation Teaser Banner */}
+      <div
+        onClick={() => void navigate('/apresentacao')}
+        className="group border-border bg-card/90 mb-6 flex cursor-pointer items-center justify-between gap-3 rounded-xl border p-3 shadow-xs transition-all hover:border-emerald-500/50 hover:shadow-md"
+      >
+        <div className="flex items-center gap-3">
+          <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-emerald-500/40">
+            <img
+              src="/presenter.jpg"
+              alt="Apresentador"
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 transition group-hover:opacity-100">
+              <Play size={14} fill="white" className="text-white" />
+            </div>
+          </div>
+          <div>
+            <div className="flex items-center gap-1.5">
+              <span className="text-xs font-bold">Vídeo de Apresentação</span>
+              <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-bold text-emerald-600 dark:text-emerald-400">
+                Assistir
+              </span>
+            </div>
+            <p className="text-muted-foreground text-[11px]">
+              Apresentado por Romulo • Veja como funciona em 2 min
+            </p>
+          </div>
+        </div>
+
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 transition group-hover:bg-emerald-500 group-hover:text-white dark:text-emerald-400">
+          <Play size={14} fill="currentColor" />
+        </div>
+      </div>
+
       <p className="text-primary mb-3 text-xs font-bold tracking-widest uppercase">
         Planejamento financeiro
       </p>

@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, type LucideIcon } from 'lucide-react'
-import { type SyntheticEvent, useState, useEffect } from 'react'
+import { type SyntheticEvent, useState } from 'react'
 
 import { Button } from '@/components/shared/Button'
 import { Input, type InputProps } from '@/components/shared/Input'
@@ -35,11 +35,6 @@ export function FormStep({
 }: FormStepProps & ActionsButtonsProps) {
   const [inputValue, setInputValue] = useState('')
 
-  // Garante que o input comece limpo caso mude de passo
-  useEffect(() => {
-    setInputValue('')
-  }, [title])
-
   const handleSubmit = (e: SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault()
 
@@ -49,9 +44,6 @@ export function FormStep({
 
     onNext(inputValue)
   }
-
-  // Remove autoFocus das props caso venha do arquivo de dados para não rolar a tela
-  const { autoFocus, ...restInputProps } = inputProps
 
   return (
     <div className="bg-card border-border rounded-lg border p-6 shadow-[0_12px_30px_rgba(15,23,42,0.08)] sm:p-8">
@@ -66,7 +58,7 @@ export function FormStep({
       </h3>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <Input
-          {...restInputProps}
+          {...inputProps}
           autoFocus={false}
           value={inputValue}
           onChange={(e) =>

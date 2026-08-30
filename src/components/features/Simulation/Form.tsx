@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 import { type SimulationFormData, simulationFormSteps } from '@/data/simulation'
@@ -15,10 +15,10 @@ export const SimulationForm = () => {
   const [formData, setFormData] = useState<SimulationFormData>(
     {} as SimulationFormData,
   )
-  
+
   // 1. Criamos uma referência para o container do formulário
   const formRef = useRef<HTMLDivElement>(null)
-  
+
   const totalSteps = simulationFormSteps.length
   const currentStep = simulationFormSteps[currentStepIndex]
 
@@ -54,7 +54,7 @@ export const SimulationForm = () => {
   }
 
   return (
-    // 3. Adicionamos a ref aqui. O "scroll-mt-24" do Tailwind dá uma margem no topo 
+    // 3. Adicionamos a ref aqui. O "scroll-mt-24" do Tailwind dá uma margem no topo
     // para o formulário não ficar colado na borda superior da tela (header)
     <div ref={formRef} className="scroll-mt-24">
       <StepProgress

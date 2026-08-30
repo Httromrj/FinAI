@@ -1,4 +1,11 @@
-import { Calculator, Clock, Moon, PlusCircle, Sun } from 'lucide-react'
+import {
+  Calculator,
+  Clock,
+  Moon,
+  PlayCircle,
+  PlusCircle,
+  Sun,
+} from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 
 import { useTheme } from '@/hooks/useTheme'
@@ -13,7 +20,10 @@ export function Header() {
   return (
     <header className="border-border bg-card/80 border-b px-4 py-3 backdrop-blur sm:px-6">
       <nav className="mx-auto flex max-w-6xl items-center justify-between">
-        <div className="flex items-center gap-2">
+        <div
+          className="flex cursor-pointer items-center gap-2"
+          onClick={() => void navigate('/')}
+        >
           <div className="border-primary bg-muted-primary flex h-10 w-10 items-center justify-center rounded-lg border">
             <Calculator size={21} className="text-primary" />
           </div>
@@ -26,6 +36,13 @@ export function Header() {
         </div>
 
         <div className="flex items-center gap-1">
+          <Button
+            variant="ghost"
+            icon={PlayCircle}
+            onClick={() => void navigate('/apresentacao')}
+          >
+            <span className="hidden sm:inline">Vídeo de Apresentação</span>
+          </Button>
           <Button
             variant="secondary"
             icon={PlusCircle}
